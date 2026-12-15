@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue digital des événements</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#17121c,#f5eef4);--bg:light-dark(#f7f4ef,#120d16);--card:light-dark(#fff,#1f1824);--mut:light-dark(#5a5060,#c3b6c0);--mg:#f07c1a;--gd:#ff9a3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+.w{max-width:1240px;margin:auto;padding:0 18px}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:#0d3b8c;color:#f7f4ef;padding:26px 0 46px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;gap:10px;flex-wrap:wrap}
+.brand{font:900 22px Archivo,sans-serif;letter-spacing:1px}.brand b{color:var(--mg)}
+.top span{color:var(--gd);font-weight:600;font-size:14px}
+header h1{font-size:clamp(36px,6vw,62px);font-weight:900;max-width:16ch}
+header p{font-size:18px;color:#e3d9e2;max-width:52ch;margin:16px 0 0}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.stats b{display:block;font:900 38px/1 Archivo,sans-serif;color:var(--gd)}
+.stats span{font-size:14px;color:#d8ccd6}
+</style>
+<header><div class="w">
+<div class="top"><div class="brand">IBMS <b>·</b> <span style="font-weight:700;font-size:15px;letter-spacing:0">Informatique · Business · Management · Skills</span></div><span>Catalogue digital</span></div>
+<h1>Tous nos événements, en un seul lien.</h1>
+<p>Une réalisation IBMS. Choisissez un événement pour revivre la journée : photos, intervenants, partenaires. Chaque photo se télécharge en un clic.</p>
+<div class="stats"><div><b id="ne"></b><span>événements</span></div><div><b id="np"></b><span>photos à revivre</span></div></div>
+</div></header>
+
+<style>
+main{padding:40px 0 60px}
+.fil{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.fil input{flex:1 1 260px;min-height:48px;border-radius:99px;border:2px solid #17121c26;background:var(--card);color:var(--ink);padding:0 20px;font:16px Inter,sans-serif}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.ev{background:var(--card);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;box-shadow:0 14px 34px -18px #17121c55;transition:transform .25s}
+.ev:hover{transform:translateY(-4px)}
+.ev .im{position:relative}
+.ev img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.ev .tg{position:absolute;top:14px;left:14px;background:var(--c);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px}
+.ev .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ev h3{font-size:24px}
+.ev p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.ev .mt{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--ink)}
+.ev .go{margin-top:8px;font-weight:700;color:var(--c)}
+.nw{border:2px dashed #17121c40;border-radius:22px;display:grid;place-items:center;text-align:center;padding:30px;color:var(--mut);min-height:280px}
+.nw b{display:block;font:900 22px Archivo,sans-serif;color:var(--ink);margin-bottom:6px}
+.empty{display:none;color:var(--mut)}
+footer{background:#0a2c69;color:#cfc3cc;font-size:13px;padding:22px 0;text-align:center}footer b{color:#fff}
+</style>
+<main class="w">
+<div class="fil"><input id="q" type="search" placeholder="Rechercher un événement, un lieu, une date…" aria-label="Rechercher un événement"></div>
+<div class="g" id="g"></div><p class="empty" id="em">Aucun événement ne correspond à votre recherche.</p>
+</main>
+<footer>Catalogue digital réalisé par <b>IBMS</b> · Dakar &amp; Thiès · 77 396 27 07 · 76 290 13 64 · contact@ibms.sn</footer>
+
+<script>{
+const E=[
+{u:'prisc.html',img:'../img/prisc/q13.webp',c:'#1f2b8c',tag:'Forum',t:'Forum de lancement du PRISC',d:'Alliances OSC–Secteur privé pour un Global Gateway inclusif et durable au Sénégal.',date:'8 décembre 2026',lieu:'Noom Hôtel, Dakar',n:30},
+{u:'sefdakar.html',img:'../img/p15.webp',c:'#d1127a',tag:'Salon',t:'SEFDAKAR 2026 — 5ᵉ édition',d:'Salon de l\'Entrepreneuriat Féminin de Dakar : entrepreneuriat féminin et innovation.',date:'5 et 6 décembre 2026',lieu:'Place du Souvenir Africain, Dakar',n:16}];
+const $=id=>document.getElementById(id);
+$('ne').textContent=E.length;$('np').textContent=E.reduce((a,e)=>a+e.n,0);
+function draw(){const q=$('q').value.toLowerCase().trim();
+const L=E.filter(e=>!q||(e.t+' '+e.d+' '+e.date+' '+e.lieu+' '+e.tag).toLowerCase().includes(q));
+$('g').innerHTML=L.map(e=>`<a class="ev" href="${e.u}" style="--c:${e.c}"><div class="im"><img src="${e.img}" alt="" loading="lazy"><span class="tg">${e.tag}</span></div><div class="tx"><h3>${e.t}</h3><p>${e.d}</p><div class="mt"><span>${e.date}</span><span>${e.lieu}</span><span>${e.n} photos</span></div><span class="go">Voir l'événement →</span></div></a>`).join('')+(q?'':'<div class="nw"><div><b>Votre prochain événement</b>Il s\'ajoutera ici, dans le même catalogue.</div></div>');
+$('em').style.display=L.length?'none':'block';}
+$('q').oninput=draw;draw();
+}</script>
+</body></html>
